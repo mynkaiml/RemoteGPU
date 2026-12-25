@@ -31,6 +31,7 @@ _DENY = {
     "token.txt",
 }
 _SECRET = re.compile(
+    r"(?i:https?://[a-z0-9.-]*jupyter[a-z0-9.-]*\.kaggle\.(?:net|com)/|https?://[^\s]+[?&]token=)|"
     r"KGAT_[0-9a-fA-F]{32}|KGRT_[0-9a-fA-F]{32}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,}"
 )
 
