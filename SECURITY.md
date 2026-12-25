@@ -7,3 +7,9 @@ RemoteGPU requests private Kaggle scripts with internet disabled by default. Eac
 Use the official Kaggle login flow on your machine. Never send tokens through a chat, issue, repository, screenshot or shared file. Keep the project history, generated scripts, logs and model weights in a private user-owned folder. Use a new output directory for each export. A checkpoint comparison confirms the bytes match the selected file. Only restore artifacts from a trusted origin.
 
 If a secret is accidentally included, revoke it with its issuer and check the saved job, logs and repository history. Report security issues through the repository's private reporting channel when available, or contact the maintainer privately. Do not include active credentials or private samples.
+
+## Interactive sessions
+
+Treat a Jupyter connection URL like a password, including any secret embedded in the URL path. Use only a URL copied from your own running Kaggle session. Use the hidden terminal prompt and keep network debug logging off. Never share the URL in an issue, screenshot, notebook or source file. Stop the session in Kaggle if it leaks.
+
+A session executes each submitted cell immediately in the selected kernel. Earlier variables and credentials available to that kernel may be accessible to the code. Review every line before using `run_file`. Only run trusted code and connect to a trusted server. Disconnecting the client leaves the kernel running.
