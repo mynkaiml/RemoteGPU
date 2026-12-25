@@ -45,11 +45,60 @@ def counter(steps):
     return n
 
 
+def test_worker_can_publish_while_windows_reader_holds_state(tmp_path, monkeypatch):
+    from remotegpu import _worker
+
+    path = tmp_path / "state"
+    path.write_text("RUNNING", encoding="utf-8")
+    replace = Path.replace
+    attempts = []
+
+    def briefly_locked(src, dst):
+        attempts.append(src.read_text(encoding="utf-8"))
+        assert dst == path and path.read_text(encoding="utf-8") == "RUNNING"
+        if len(attempts) < 3:
+            error = PermissionError("status reader still active")
+            error.winerror = 5
+            raise error
+        return replace(src, dst)
+
+    monkeypatch.setattr(Path, "replace", briefly_locked)
+    _worker.record(tmp_path, "COMPLETE")
+    assert attempts == ["COMPLETE"] * 3
+    assert path.read_text(encoding="utf-8") == "COMPLETE"
+    assert not (tmp_path / "state.tmp").exists()
+
+
+def test_worker_propagates_persistent_lock(tmp_path, monkeypatch):
+    from remotegpu import _worker
+
+    attempts = []
+
+    def locked(src, dst):
+        attempts.append(src)
+        error = PermissionError("file in use")
+        error.winerror = 32
+        raise error
+
+    monkeypatch.setattr(Path, "replace", locked)
+    with pytest.raises(PermissionError, match="file in use"):
+        _worker.record(tmp_path, "RUNNING")
+    assert 1 < len(attempts) <= 8
+
+
 def test_local_resume_function(local):
     a = counter.submit(10)
-    assert a.result() == 10
+
+    def result(job):
+        try:
+            return job.result()
+        except RemoteError as exc:
+            exc.add_note(job.logs())
+            raise
+
+    assert result(a) == 10
     b = counter.resume(a.id, 2)
-    assert Job(b.ref).result() == 12
+    assert result(Job(b.ref)) == 12
     rows = local.history()
     assert len(rows) == 2 and rows[0]["parent"] == a.ref
     assert a.directory != b.directory and a.result() == 10

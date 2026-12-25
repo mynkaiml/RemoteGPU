@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-The Linux test suite passed 60 tests on CPython 3.12.16 and 3.13.5. It covers function extraction, JSON arguments, imports, file selection, SQLite history, reconnecting across processes, timeouts, failed runs, streams, private dataset staging, cache behaviour, argument validation, artifact export and checkpoint mismatches.
+The Linux test suite passed 62 tests on CPython 3.12.16 and 3.13.5. It covers function extraction, JSON arguments, imports, file selection, SQLite history, reconnecting across processes, timeouts, failed runs, streams, private dataset staging, cache behaviour, argument validation, artifact export and checkpoint mismatches.
 
 The installed Kaggle client was version 2.2.6. Tests build real SDK requests and replace the network transport. One test executes the generated CPU script from the request in a fresh Python process, retrieves the returned JSON value of 42, and checks the accompanying binary output. No credentials are required.
 
@@ -20,4 +20,4 @@ The Fashion-MNIST test used both CSV files from [Zalando's Kaggle dataset](https
 
 ## Live acceptance checks still needed
 
-The hosted Kaggle service was not used to run code. Before a stable release, test login, an actual private GPU execution, log streaming, output retrieval, attachment of a prior kernel for resume and a private upload of a permissible sample. Verify the intended Python and OS matrix in GitHub Actions. The PyPI deployment workflow also needs a real publisher configuration.
+The hosted Kaggle service was not used to run code. Before a stable release, test login, an actual private GPU execution, log streaming, output retrieval, attachment of a prior kernel for resume and a private upload of a permissible sample. See [GitHub Actions](https://github.com/mynkaiml/RemoteGPU/actions/workflows/ci.yml) for current Windows and Linux test results. The PyPI deployment workflow also needs a real publisher configuration.

@@ -6,13 +6,13 @@ Choose one task, then check [the open issues](https://github.com/mynkaiml/Remote
 
 | If you enjoy… | Try this | How to know it works |
 | --- | --- | --- |
-| Writing tutorials | Add a “Find your first model” walkthrough to [QUICKSTART.md](../QUICKSTART.md) | A new user can run the demo, find its ID, read its logs and export model.json to a new directory, offline. |
-| Python tests | Extend [test_provider.py](../tests/test_provider.py) with quota edge cases | A simulated over-limit account shows zero hours remaining. Missing accelerators are omitted. A refresh timestamp survives conversion. |
-| CLI development | Extend [doctor](../src/remotegpu/cli.py) to show the optional PyTorch version | Test both installed and missing packages. Use package metadata so the command never imports PyTorch or contacts Kaggle. |
+| [Writing tutorials · #1](https://github.com/mynkaiml/RemoteGPU/issues/1) | Add a “Find your first model” walkthrough to [QUICKSTART.md](../QUICKSTART.md) | A new user can run the demo, find its ID, read its logs and export model.json to a new directory, offline. |
+| [Python tests · #2](https://github.com/mynkaiml/RemoteGPU/issues/2) | Extend [test_provider.py](../tests/test_provider.py) with quota edge cases | A simulated over-limit account shows zero hours remaining. Missing accelerators are omitted. A refresh timestamp survives conversion. |
+| [CLI development · #3](https://github.com/mynkaiml/RemoteGPU/issues/3) | Extend [doctor](../src/remotegpu/cli.py) to show the optional PyTorch version | Test both installed and missing packages. Use package metadata so the command never imports PyTorch or contacts Kaggle. |
 
 ## Next feature
 
-Filter run history by provider. Apply the filter before the limit in the [history store](../src/remotegpu/_storage.py). Follow it through the [client](../src/remotegpu/client.py) and [CLI](../src/remotegpu/cli.py). A local-only query with refresh enabled should never contact Kaggle. Include tests with mixed providers.
+[Filter run history by provider · #4](https://github.com/mynkaiml/RemoteGPU/issues/4). Apply the filter before the limit in the [history store](../src/remotegpu/_storage.py). Follow it through the [client](../src/remotegpu/client.py) and [CLI](../src/remotegpu/cli.py). A local-only query with refresh enabled should never contact Kaggle. Include tests with mixed providers.
 
 ## Before a stable release
 

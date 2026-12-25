@@ -3,6 +3,7 @@
 import os
 import runpy
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -10,7 +11,16 @@ from pathlib import Path
 def record(folder, state):
     tmp = folder / "state.tmp"
     tmp.write_text(state, encoding="utf-8")
-    tmp.replace(folder / "state")
+    # Windows can deny a rename while a polling process has the destination open.
+    # Keep the old state readable and retry only the atomic rename, never the job.
+    for attempt in range(6):
+        try:
+            tmp.replace(folder / "state")
+            return
+        except PermissionError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 5:
+                raise
+            time.sleep(0.01 * 2**attempt)
 
 
 def main():

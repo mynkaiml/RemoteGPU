@@ -4,6 +4,8 @@
 
 Write a training loop in a Python file. Test it locally, preview exactly what will be sent to Kaggle, then submit a private job and download the weights.
 
+[![Tests on Linux and Windows](https://github.com/mynkaiml/RemoteGPU/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mynkaiml/RemoteGPU/actions/workflows/ci.yml)
+
 **Python 3.11+** · **0.2.0b1** · [MIT](https://github.com/mynkaiml/RemoteGPU/blob/main/LICENSE) · [Quickstart](https://github.com/mynkaiml/RemoteGPU/blob/main/QUICKSTART.md) · [API and CLI](https://github.com/mynkaiml/RemoteGPU/blob/main/docs/usage.md) · [Good first issues](https://github.com/mynkaiml/RemoteGPU/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 > **Beta status** · Local training, checkpoint recovery and request generation with the official Kaggle client have been tested. Live GPU jobs and private dataset uploads still need verification. [See the test results](https://github.com/mynkaiml/RemoteGPU/blob/main/docs/VALIDATION.md).
@@ -84,7 +86,7 @@ remotegpu submit examples/train.py --auto-imports --preview -- --epochs 3
 
 New to open source? [Pick a starter task](https://github.com/mynkaiml/RemoteGPU/blob/main/docs/roadmap.md), comment on the issue, and open a draft pull request when you have something to show. You can work on docs, CLI behavior and tests entirely offline.
 
-If you're trying the demo for the first time, tell us **which step made you stop and look something up**. [Ask a question or suggest a change](https://github.com/mynkaiml/RemoteGPU/issues/new/choose). The maintainer is [@mynkaiml](https://github.com/mynkaiml).
+If you're trying the demo for the first time, tell us **which step made you stop and look something up**. [Ask for help with a first contribution](https://github.com/mynkaiml/RemoteGPU/issues/new?template=question.yml) or [suggest a change](https://github.com/mynkaiml/RemoteGPU/issues/new/choose). The maintainer is [@mynkaiml](https://github.com/mynkaiml).
 
 [Contributor guide](https://github.com/mynkaiml/RemoteGPU/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/mynkaiml/RemoteGPU/blob/main/CODE_OF_CONDUCT.md) · [Security and data handling](https://github.com/mynkaiml/RemoteGPU/blob/main/SECURITY.md)
 
