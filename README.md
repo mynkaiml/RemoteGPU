@@ -10,12 +10,27 @@ Write a training loop in a Python file. Test it locally, preview exactly what wi
 
 > **Beta status** · Local training, checkpoint recovery and request generation with the official Kaggle client have been tested. Live GPU jobs and private dataset uploads still need verification. [See the test results](https://github.com/mynkaiml/RemoteGPU/blob/main/docs/VALIDATION.md).
 
+## Want a live notebook session?
+
+[Interactive mode](docs/interactive.md) is experimental. Open a GPU notebook on Kaggle and connect once from a local Python script. Each call uses the same Python kernel. The model stays in GPU memory until the kernel ends or you release it.
+
+```python
+import remotegpu
+
+with remotegpu.connect("kaggle") as session:
+    session.run("import torch")
+    session.run('model = torch.nn.Linear(2, 1).to("cuda")')
+    print(session.evaluate("str(model.weight.device)"))
+```
+
+Install the optional `.[interactive]` extra from this checkout. Enter the private Jupyter URL at the hidden prompt. [Try the training demo](examples/live_gpu.py). Live Kaggle verification is pending.
+
 ## Try it on your laptop
 
 In a Python virtual environment, run these commands. The demo works offline after installation, with no account, GPU or PyTorch required.
 
 ```bash
-git clone https://github.com/mynkaiml/RemoteGPU.git
+git clone --branch interactive https://github.com/mynkaiml/RemoteGPU.git
 cd RemoteGPU
 python -m pip install .
 remotegpu demo

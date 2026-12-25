@@ -66,6 +66,40 @@ def group(
     """Manage training runs from this project. Use REMOTEGPU_HOME to share a run directory."""
 
 
+@app.command(name="connect")
+def attach(
+    provider: str = typer.Argument("kaggle"),
+    kernel_id: str | None = None,
+):
+    """Run single lines or :run FILE.py on an existing Kaggle GPU kernel."""
+    from .interactive import connect
+
+    with connect(provider, kernel_id=kernel_id) as session:
+        typer.echo("CUDA verified on " + ", ".join(session.gpu_names))
+        typer.echo("Enter Python, :run train.py or :quit. Code executes in the selected notebook.")
+        try:
+            while True:
+                try:
+                    line = input("gpu> ").strip()
+                except EOFError:
+                    break
+                if line == ":quit":
+                    break
+                if not line:
+                    continue
+                try:
+                    if line.startswith(":run "):
+                        session.run_file(line[5:].strip())
+                    else:
+                        session.run(line)
+                except (RemoteError, ValueError, OSError) as exc:
+                    if session.closed:
+                        raise
+                    typer.echo(str(exc), err=True)
+        finally:
+            typer.echo("Disconnecting. End the session on Kaggle to stop using GPU quota.")
+
+
 @app.command()
 def demo(
     kaggle: bool = typer.Option(
