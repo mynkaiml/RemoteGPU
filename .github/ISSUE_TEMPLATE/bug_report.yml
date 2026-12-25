@@ -1,0 +1,43 @@
+name: Bug report
+description: Show us a command or script that behaves unexpectedly.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove keys, user paths, dataset identifiers and private job references. See [SECURITY.md](https://github.com/mynkaiml/RemoteGPU/blob/main/SECURITY.md) for vulnerabilities.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options:
+        - Installation
+        - Local job
+        - Offline preview
+        - Kaggle job
+        - Dataset operation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: RemoteGPU version, Python version and operating system
+      placeholder: "0.2.0b1, Python 3.12, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest steps to reproduce
+      description: Use a synthetic example if the original data is private.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include only the relevant lines of the sanitized error.
+    validations:
+      required: true

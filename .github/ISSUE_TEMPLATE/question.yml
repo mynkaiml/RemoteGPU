@@ -1,0 +1,24 @@
+name: Question or first contribution
+description: Ask the maintainer for help using RemoteGPU or choosing a task.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: goal
+    attributes:
+      label: What do you need help with?
+      options:
+        - Finding a first contribution
+        - Setting up a development environment
+        - Using the SDK or CLI
+        - Understanding a Kaggle job
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to ask?
+      description: Link the issue or guide you tried. Remove credentials, personal paths and private data.
+    validations:
+      required: true

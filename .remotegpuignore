@@ -1,0 +1,5 @@
+# Add paths that must never be included in a job or a data upload.
+private/
+credentials/
+*.local.py
+*.private.*

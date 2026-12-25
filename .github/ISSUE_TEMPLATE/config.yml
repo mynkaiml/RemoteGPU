@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the contributor guide
+    url: https://github.com/mynkaiml/RemoteGPU/blob/main/CONTRIBUTING.md
+    about: Get a local setup, run the tests and open a pull request.
+  - name: Reporting security concerns
+    url: https://github.com/mynkaiml/RemoteGPU/blob/main/SECURITY.md
+    about: Read this before sharing any sensitive information.

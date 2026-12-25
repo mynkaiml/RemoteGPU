@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 216" width="1040" height="216" role="img" aria-labelledby="title desc">
+  <title id="title">RemoteGPU</title>
+  <desc id="desc">Python SDK and CLI for Kaggle jobs. A local terminal sends a training job to a GPU and receives a model file.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".18">
+      <stop stop-color="#0b1524"/><stop offset="1" stop-color="#102b36"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#94dbc6" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="1040" height="216" rx="16" fill="url(#night)"/>
+  <rect x="480" width="560" height="216" rx="16" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="43" y="52" fill="#83ebd7" font-size="15" font-weight="bold" letter-spacing="3">PYTHON SDK  +  CLI</text>
+    <text x="39" y="125" fill="#f8fbff" font-size="76" font-weight="bold" letter-spacing="-3">Remote<tspan fill="#66e9c7">GPU</tspan></text>
+    <text x="43" y="170" font-size="23" fill="#c6d8e8">Launch Kaggle jobs from your editor.</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#65e8c8" stroke-width="2.5">
+      <path d="M659 78h162l-9 -9m9 9 -9 9"/>
+      <path d="M821 139H659l9 -9m-9 9 9 9" stroke="#94bcff"/>
+    </g>
+    <g fill="#0c1a2a" stroke-width="3">
+      <rect x="506" y="50" width="136" height="116" rx="12" stroke="#94bcff"/>
+      <path d="M507 79h134" stroke="#94bcff"/>
+      <path d="M523 65h1m10 0h1m10 0h1" stroke="#94bcff" stroke-width="5"/>
+      <path d="M532 102l20 17 -20 17m37 0h28" stroke="#eaf1fa" stroke-width="5"/>
+      <g stroke="#65e8c8">
+        <path d="M863 36v15m22 -15v15m22 -15v15m22 -15v15M863 165v15m22 -15v15m22 -15v15m22 -15v15M824 75h15m-15 22h15m-15 22h15m-15 22h15M953 75h15m-15 22h15m-15 22h15m-15 22h15"/>
+        <rect x="839" y="51" width="114" height="114" rx="12"/>
+        <rect x="855" y="67" width="82" height="82" rx="5" fill="#143c40" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+  <g font-family="Menlo, Consolas, monospace" font-size="17" text-anchor="middle">
+    <text x="740" y="61" fill="#8ff9dc">train.py</text>
+    <text x="740" y="168" fill="#b2d0ff">model.pt</text>
+    <text x="896" y="116" fill="#81ffda" font-weight="bold" font-size="25">GPU</text>
+  </g>
+</svg>

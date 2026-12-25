@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose an improvement or offer to build one.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe your workflow and where it gets difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      description: A small example of a command, Python call or doc edit is helpful.
+    validations:
+      required: true
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Would you like to help?
+      options:
+        - label: I would like to work on this.
+        - label: I would like guidance on a first pull request.
