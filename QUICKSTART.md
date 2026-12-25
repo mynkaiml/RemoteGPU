@@ -25,6 +25,30 @@ remotegpu demo
 
 The offline demo should print **Learned y = 3.0x + 2.0 on cpu** and the path to model.json. You can import the installed package from any Python file using this virtual environment. In VS Code choose **Python → Select Interpreter** and select .venv.
 
+## Find your first model
+
+After the offline demo, open another terminal in the **same project folder**
+with the same virtual environment selected (or use the PowerShell executable
+path above). List the saved jobs:
+
+```console
+remotegpu list
+```
+
+Find the completed `local-…` job printed by the demo. Replace `JOB_ID` in the
+next two commands with that exact ID:
+
+```console
+remotegpu logs JOB_ID
+remotegpu download JOB_ID -o my-first-model
+```
+
+The logs should include `Trained on cpu in 60 steps`. The download exports a
+copy to `my-first-model/`, which must be a new directory. Open
+`my-first-model/model.json`; it should contain `{"weight": 3.0, "bias": 2.0}`.
+The folder also includes `remotegpu-result.json`. No GPU or Kaggle account is
+needed for these steps.
+
 ## First GPU test
 
 In PowerShell, replace `remotegpu` below with `.\.venv\Scripts\remotegpu.exe` if the environment is inactive. The first three commands inspect the code, open sign-in and check quota.
