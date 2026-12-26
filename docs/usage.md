@@ -16,6 +16,8 @@ remotegpu doctor
 remotegpu demo
 ```
 
+`remotegpu doctor` checks the installed PyTorch version without importing it. In `remotegpu doctor --json`, `torch` is the version string or `null` if PyTorch is absent.
+
 For a downloaded wheel, replace the install line with `python -m pip install ./remotegpu-0.2.0b1-py3-none-any.whl`. If your shell cannot find the command, use `python -m remotegpu` in its place.
 
 The offline demo learns **y = 3x + 2** from five examples and saves the parameters to a local model.json. It needs neither GPU access nor PyTorch. To try the same task on Kaggle, review the generated code and log in with Kaggle's browser flow.
