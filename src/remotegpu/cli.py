@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Annotated
 
@@ -99,17 +99,22 @@ def demo(
 @app.command()
 def doctor(as_json: Json = False):
     """Check the installation without contacting Kaggle or reading credentials."""
+    try:
+        torch_version = version("torch")
+    except PackageNotFoundError:
+        torch_version = None
     result = {
         "python": sys.version.split()[0],
         "remotegpu": __version__,
         "kaggle": version("kaggle"),
+        "torch": torch_version,
         "run_directory": str(root_dir()),
     }
     if as_json:
         emit(result)
     else:
         for label, value in result.items():
-            typer.echo(f"{label:<16} {value}")
+            typer.echo(f"{label:<16} {value if value is not None else 'not installed (optional)'}")
 
 
 @app.command()

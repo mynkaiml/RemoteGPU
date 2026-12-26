@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 
 import pytest
@@ -153,6 +154,30 @@ def test_cli_preview_no_side_effects(local):
     result = json.loads(cli("submit", entry, "--preview", "--json", "--", "--epochs", "2"))
     assert result["provider"] == "kaggle" and "do not run" in result["script"]
     assert not Path("runs").exists()
+
+
+@pytest.mark.parametrize("torch_version", ["2.6.0+cpu", None])
+def test_doctor_optional_torch(local, monkeypatch, capsys, torch_version):
+    from remotegpu import cli as commands
+
+    def version(package):
+        if package == "kaggle":
+            return "2.2.6"
+        assert package == "torch"
+        if torch_version is None:
+            raise PackageNotFoundError(package)
+        return torch_version
+
+    monkeypatch.setattr(commands, "version", version)
+    commands.doctor(as_json=True)
+    result = json.loads(capsys.readouterr().out)
+    assert result["torch"] == torch_version
+    assert result["kaggle"] == "2.2.6"
+
+    commands.doctor()
+    output = capsys.readouterr().out
+    assert "torch" in output
+    assert (torch_version or "not installed") in output
 
 
 def test_cli_doctor_and_errors(local):
