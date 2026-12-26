@@ -145,7 +145,8 @@ The Python equivalents include `files`, `datasets`, `gpu`, `internet`, `auto_imp
 
 Each run has its own output folder under `remotegpu-runs`. Set `REMOTEGPU_HOME` to an absolute path before starting a job to share history across projects. A SQLite database under .state records references, names, provider, state, timestamps, parent job, accelerator and a source fingerprint. It omits raw arguments and credentials. A local worker stages its script under .state while the process runs. The job directory can contain sensitive model files and logs.
 
-- `remotegpu list` reads local history. Use `--refresh` to update remote states.
+- `remotegpu list` reads history for both providers. Use `--refresh` to update remote states.
+- `remotegpu list --provider local --limit 2 --json` and `client.history(provider="local", limit=2)` return the latest two local jobs even when newer Kaggle jobs exist. Use `kaggle` for remote jobs. Only selected jobs are refreshed, so a local filter never contacts Kaggle.
 - A script runs with its output folder as its working directory. Read source-relative assets through `__file__` and attached Kaggle data under `/kaggle/input`. Use absolute paths to local data in local mode.
 - Save files in the working directory. Scripts can write a JSON object to the path in `os.environ["REMOTEGPU_RESULT"]`. Without that file the result defaults to an empty dictionary. The runtime sets `REMOTEGPU_OUTPUT` and `REMOTEGPU_PROVIDER` as well.
 - For resume, write a checkpoint such as `checkpoint.pt` at the output root. The next script reads `os.environ.get("REMOTEGPU_CHECKPOINT")`. For a different filename pass `--checkpoint`. A new run needs its datasets, helper files, GPU selection and other settings specified again.
