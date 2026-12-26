@@ -41,8 +41,8 @@ class Client:
     def job(self, ref) -> Job:
         return Job(ref, root=self.root)
 
-    def history(self, limit=25, *, refresh=False):
-        rows = History(self.root).recent(limit)
+    def history(self, limit=25, *, refresh=False, provider=None):
+        rows = History(self.root).recent(limit, provider=provider)
         for record in rows:
             if refresh or record["provider"] == "local":
                 record["state"] = self.job(record["ref"]).status()

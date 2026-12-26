@@ -45,6 +45,37 @@ def counter(steps):
     return n
 
 
+def test_history_filters_before_limiting_and_refreshing(local, monkeypatch):
+    from remotegpu._storage import History
+
+    refs = [f"local-{i:016x}" for i in range(3)]
+    for ref in refs:
+        directory = local.root / ".state" / ref
+        directory.mkdir(parents=True)
+        (directory / "state").write_text("COMPLETE", encoding="utf-8")
+    with History(local.root).connect() as db:
+        db.executemany(
+            "INSERT INTO jobs (ref, provider) VALUES (?, ?)",
+            [(ref, "local") for ref in refs] + [("remote", "kaggle")],
+        )
+    refreshed = []
+    monkeypatch.setattr(Job, "status", lambda job: refreshed.append(job.ref) or "RUNNING")
+    rows = local.history(limit=2, provider="local", refresh=True)
+    assert [row["ref"] for row in rows] == refreshed == [refs[2], refs[1]]
+    assert local.history(provider="kaggle")[0]["ref"] == "remote"
+    assert local.history(limit=1)[0]["ref"] == "remote"
+    listed = json.loads(cli("list", "--provider", "local", "--limit", "2", "--json"))
+    assert [row["ref"] for row in listed] == [refs[2], refs[1]]
+
+
+def test_history_empty_or_invalid_provider(local):
+    assert local.history(provider="kaggle") == []
+    assert json.loads(cli("list", "--provider", "local", "--json")) == []
+    with pytest.raises(ValueError, match="provider"):
+        local.history(provider="unknown")
+    assert "provider" in cli("list", "--provider", "unknown", ok=False)
+
+
 def test_worker_can_publish_while_windows_reader_holds_state(tmp_path, monkeypatch):
     from remotegpu import _worker
 
