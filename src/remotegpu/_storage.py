@@ -64,14 +64,20 @@ class History:
             r = db.execute("SELECT * FROM jobs WHERE id=? OR ref=?", (key, key)).fetchone()
             return dict(r) if r else None
 
-    def recent(self, limit=25):
+    def recent(self, limit=25, provider=None):
         if not 1 <= limit <= 10000:
             raise ValueError("Choose a limit between 1 and 10000.")
+        if provider is not None and provider not in ("local", "kaggle"):
+            raise ValueError(f"unknown provider {provider!r}: choose local or kaggle.")
         with self.connect() as db:
-            return [
-                dict(r)
-                for r in db.execute("SELECT * FROM jobs ORDER BY rowid DESC LIMIT ?", (limit,))
-            ]
+            if provider is None:
+                rows = db.execute("SELECT * FROM jobs ORDER BY rowid DESC LIMIT ?", (limit,))
+            else:
+                rows = db.execute(
+                    "SELECT * FROM jobs WHERE provider=? ORDER BY rowid DESC LIMIT ?",
+                    (provider, limit),
+                )
+            return [dict(r) for r in rows]
 
     def uploaded(self, slug):
         with self.connect() as db:
