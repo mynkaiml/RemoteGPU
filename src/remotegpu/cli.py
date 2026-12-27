@@ -263,10 +263,13 @@ def resume(
 
 @app.command(name="list")
 def history(
-    limit: int = typer.Option(25, min=1, max=10000), refresh: bool = False, as_json: Json = False
+    limit: int = typer.Option(25, min=1, max=10000),
+    refresh: bool = False,
+    provider: str = typer.Option(None, "--provider", help="only local or kaggle jobs"),
+    as_json: Json = False,
 ):
     """Show job history. Only --refresh contacts Kaggle."""
-    rows = Client().history(limit, refresh=refresh)
+    rows = Client().history(limit, refresh=refresh, provider=provider)
     if as_json:
         emit(rows)
         return
